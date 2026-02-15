@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paloma❤️Braian</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        color: white;
+        background: linear-gradient(135deg, #ff4d6d, #c9184a, #590d22);
+    }
+
+    .titulo {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+        animation: brillo 2s infinite alternate;
+    }
+
+    @keyframes brillo {
+        from { text-shadow: 0 0 10px #fff; }
+        to { text-shadow: 0 0 25px #ffccd5; }
+    }
+
+    .contador {
+        font-size: 2rem;
+        background: rgba(255,255,255,0.15);
+        padding: 40px;
+        border-radius: 25px;
+        backdrop-filter: blur(10px);
+    }
+
+    .corazon {
+        position: absolute;
+        color: rgba(255,255,255,0.4);
+        font-size: 20px;
+        animation: flotar linear infinite;
+    }
+
+    @keyframes flotar {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="titulo">Paloma❤️Braian</div>
+
+<div class="contador">
+    <div id="tiempo">Cargando...</div>
+</div>
+
+<script>
+    const DURACION = (154 * 24 * 60 * 60) + (14 * 60 * 60);
+
+    let fechaFin = localStorage.getItem("fechaFinRomantico");
+
+    if (!fechaFin) {
+        fechaFin = Date.now() + DURACION * 1000;
+        localStorage.setItem("fechaFinRomantico", fechaFin);
+    }
+
+    function actualizarContador() {
+        const ahora = Date.now();
+        let diferencia = Math.floor((fechaFin - ahora) / 1000);
+
+        if (diferencia <= 0) {
+            document.getElementById("tiempo").innerHTML = "❤️ Llegó el momento ❤️";
+            return;
+        }
+
+        const dias = Math.floor(diferencia / (24 * 60 * 60));
+        diferencia %= (24 * 60 * 60);
+
+        const horas = Math.floor(diferencia / (60 * 60));
+        diferencia %= (60 * 60);
+
+        const minutos = Math.floor(diferencia / 60);
+        const segundos = diferencia % 60;
+
+        document.getElementById("tiempo").innerHTML =
+            `${dias} días ${horas} horas ${minutos} minutos ${segundos} segundos`;
+    }
+
+    actualizarContador();
+    setInterval(actualizarContador, 1000);
+
+    // Crear corazones flotando
+    function crearCorazon() {
+        const corazon = document.createElement("div");
+        corazon.classList.add("corazon");
+        corazon.innerHTML = "❤️";
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.animationDuration = (3 + Math.random() * 5) + "s";
+        document.body.appendChild(corazon);
+
+        setTimeout(() => {
+            corazon.remove();
+        }, 8000);
+    }
+
+    setInterval(crearCorazon, 500);
+</script>
+
+</body>
+</html>
